@@ -14,7 +14,7 @@ Built with [Nextra](https://nextra.site) 4 (Next.js) and deployed on Vercel.
 ```
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # also builds the search index (Pagefind)
+npm run build    # also builds the search index (Pagefind, scripts/search-index.mjs)
 ```
 
 - `content/ja/` and `content/en/` hold the pages of each language
