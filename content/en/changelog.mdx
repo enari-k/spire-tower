@@ -10,6 +10,20 @@ What changed in each version of the download world, newest first. Every version 
 
 To see which version you have, open `README.txt` in the world folder: it lists the build date and the commit it was made from.
 
+## 1.0.3 (2027-01-01)
+
+- Bosses (floors 10, 20, 30 and 35) fight differently. They still run as fast as you and hit hard, but now leave big openings
+  - While charging a skill (1 second) they stand their ground, so you can get out of the ring
+  - After using a skill they stand still for 3 seconds solo (2.5 with two players, 2 with three or more), and for about a second after landing a hit. Sparkles show while they stand still
+  - Each tenth of their HP you knock off staggers them for 2 seconds and stops the skill they were charging. In a boss fight the boss bar has ten notches: one notch is one stagger
+  - Enraged bosses no longer speed up (they used to outrun a sprinting player); only their skills come faster
+  - The Tower Lord now runs as fast as the other bosses, and the first boss knocks you back less
+- The README.txt in the ZIP now also explains how to install on Mac and Linux
+
+This fixes bosses being hard to beat without someone to hold them off (a Swordsman’s shield, the Necromancer’s servant, a Hunter’s companions). A world from an older version keeps the old bosses; start a new one to get the change.
+
+Commit `24888e7` · [GitHub release](https://github.com/enari-k/spire-tower/releases/tag/world-20270101-0834-24888e7)
+
 ## 1.0.2 (2027-01-01)
 
 - Button presses no longer put a line like “Triggered [spire.menu] (set value to …)” in the chat

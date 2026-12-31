@@ -5,7 +5,7 @@ export const zipUrl = lang => `${REPO}/releases/latest/download/spire-tower-${la
 // The Minecraft version the current download worlds are made for (change it together with the release)
 export const MC_VERSION = '26.3'
 // The version of the current download worlds. Change it together with content/*/changelog.mdx (and name the GitHub release after it)
-export const WORLD_VERSION = { name: '1.0.2', date: '2027-01-01' }
+export const WORLD_VERSION = { name: '1.0.3', date: '2027-01-01' }
 
 // Landing page media. Leave empty until they exist (the sections are hidden)
 export const TRAILER_YOUTUBE_ID = ''
