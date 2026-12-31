@@ -1,0 +1,36 @@
+---
+title: Known issues
+---
+
+import { FEEDBACK_URL, MC_VERSION } from '../../site.config.js'
+import { WorldVersion } from '../../components/download'
+
+# Known issues
+
+Problems we know about in the current version, <WorldVersion />. Fixes are listed on the [Changelog](/en/changelog).
+
+## To be fixed
+
+- **Every button you press puts a line like “Triggered [spire.menu] (set value to …)” in the chat.** It doesn’t affect play. The next version will hide it.
+
+## How the download version behaves
+
+The download version runs on data packs only, with no mods or plugins, so a few things work a little differently:
+
+- When the Necromancer’s bone servant switches targets or taunts, the servant or the enemy flashes red for a moment
+- When there is nothing to fight, the servant doesn’t walk after you; it moves to your side when it gets too far away
+- The Necromancer’s “Substitute” only works while you hold the “Bone of Sacrifice” in your offhand (it is put there by itself while the servant is near and your offhand is empty)
+- Allies’ arrows bounce off friendly wolves, golems and the servant (they do no harm)
+
+## Where it doesn’t run
+
+- Bedrock Edition (phones, consoles, Windows Bedrock) is not supported
+- On Java Edition versions other than <>{MC_VERSION}</>, it may not work correctly
+
+## Found something not listed here?
+
+Please tell us through the <a href={FEEDBACK_URL.en}>feedback form</a>. These help us fix it faster:
+
+- The version of your world (the build date in `README.txt` in the world folder)
+- How many players, which class, which floor
+- What you did and what happened (a screenshot helps)
