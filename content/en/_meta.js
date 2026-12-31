@@ -1,5 +1,5 @@
 export default {
-  index: 'Introduction',
+  index: { title: 'Home', theme: { layout: 'full', toc: false, breadcrumb: false, pagination: false, timestamp: false, copyPage: false } },
   rules: 'How to play',
   download: 'Download',
   classes: 'Classes',
@@ -8,5 +8,6 @@ export default {
   enemies: 'Enemies',
   events: '? rooms',
   'rest-and-shops': 'Rest sites and shops',
-  ascension: 'Ascension'
+  ascension: 'Ascension',
+  creators: 'For creators'
 }

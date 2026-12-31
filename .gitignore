@@ -7,3 +7,6 @@ public/_pagefind/
 .env*
 
 .vercel
+
+# Promotion notes and drafts (not published)
+promo/
