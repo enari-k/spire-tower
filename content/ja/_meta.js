@@ -11,5 +11,14 @@ export default {
   events: '？の部屋',
   'rest-and-shops': '休憩所と店',
   ascension: 'アセンション',
-  creators: '実況・配信の方へ'
+  creators: '実況・配信の方へ',
+  // track:start (scripts/make-track-pages.mjs: the entrances and download counters, hidden)
+  'yt': { display: 'hidden', theme: { layout: 'full', toc: false, breadcrumb: false, pagination: false, timestamp: false, copyPage: false } },
+  'ch': { display: 'hidden', theme: { layout: 'full', toc: false, breadcrumb: false, pagination: false, timestamp: false, copyPage: false } },
+  'pmc': { display: 'hidden', theme: { layout: 'full', toc: false, breadcrumb: false, pagination: false, timestamp: false, copyPage: false } },
+  'mm': { display: 'hidden', theme: { layout: 'full', toc: false, breadcrumb: false, pagination: false, timestamp: false, copyPage: false } },
+  'x': { display: 'hidden', theme: { layout: 'full', toc: false, breadcrumb: false, pagination: false, timestamp: false, copyPage: false } },
+  'dm': { display: 'hidden', theme: { layout: 'full', toc: false, breadcrumb: false, pagination: false, timestamp: false, copyPage: false } },
+  'dl': { display: 'hidden', theme: { layout: 'full', toc: false, breadcrumb: false, pagination: false, timestamp: false, copyPage: false } },
+  // track:end
 }

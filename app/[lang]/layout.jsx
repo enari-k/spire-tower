@@ -1,6 +1,7 @@
 import { Footer, Layout, Navbar } from 'nextra-theme-docs'
 import { Head, Search } from 'nextra/components'
 import { getPageMap } from 'nextra/page-map'
+import { Analytics } from '@vercel/analytics/next'
 import 'nextra-theme-docs/style.css'
 import './globals.css'
 import { REPO } from '../../site.config.js'
@@ -57,6 +58,8 @@ export default async function RootLayout({ children, params }) {
         >
           {children}
         </Layout>
+        {/* Vercel Web Analytics: page views and referrers, no cookies (enable it in the Vercel project) */}
+        <Analytics />
       </body>
     </html>
   )

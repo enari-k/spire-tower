@@ -2,7 +2,8 @@
 title: Known issues
 ---
 
-import { FEEDBACK_URL, MC_VERSION } from '../../site.config.js'
+import { MC_VERSION } from '../../site.config.js'
+import { FeedbackLink } from '../../components/track'
 import { WorldVersion } from '../../components/download'
 
 # Known issues
@@ -29,7 +30,7 @@ The download version runs on data packs only, with no mods or plugins, so a few 
 
 ## Found something not listed here?
 
-Please tell us through the <a href={FEEDBACK_URL.en}>feedback form</a>. These help us fix it faster:
+Please tell us through the <FeedbackLink lang="en">feedback form</FeedbackLink>. These help us fix it faster:
 
 - The version of your world (the build date in `README.txt` in the world folder)
 - How many players, which class, which floor

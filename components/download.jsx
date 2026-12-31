@@ -1,4 +1,6 @@
-import { MC_VERSION, RELEASES, WORLD_VERSION, zipUrl } from '../site.config.js'
+'use client'
+import { MC_VERSION, RELEASES, WORLD_VERSION } from '../site.config.js'
+import { useDownloadHref } from './track'
 
 const T = {
   ja: { ja: '日本語版をダウンロード', en: '英語版 (English) をダウンロード', all: 'すべての版 (GitHub のリリース)', now: 'いまの版', log: '更新履歴', issues: '既知の問題' },
@@ -7,14 +9,15 @@ const T = {
 
 const box = { display: 'inline-block', padding: '0.6em 1.1em', margin: '0.3em 0.6em 0.3em 0', borderRadius: 8, fontWeight: 600, textDecoration: 'none' }
 
-// The ZIPs are served by GitHub (release assets), not by this site
+// The ZIPs are served by GitHub (release assets), not by this site. The buttons go through /<lang>/dl/... to count downloads per site
 export function Download({ lang }) {
   const t = T[lang]
+  const href = useDownloadHref(lang)
   const order = lang === 'en' ? ['en', 'ja'] : ['ja', 'en']
   return (
     <div style={{ margin: '1em 0' }}>
       {order.map((l, i) => (
-        <a key={l} href={zipUrl(l)} style={{ ...box, background: i === 0 ? '#2563eb' : 'transparent', color: i === 0 ? '#fff' : 'inherit', border: '1px solid #2563eb' }}>
+        <a key={l} href={href(l)} style={{ ...box, background: i === 0 ? '#2563eb' : 'transparent', color: i === 0 ? '#fff' : 'inherit', border: '1px solid #2563eb' }}>
           {t[l]}
         </a>
       ))}

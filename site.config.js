@@ -19,6 +19,19 @@ export const SCREENSHOTS = [
   { src: '/media/mage-fire-wand.jpg', ja: '魔術師: 火の杖', en: 'Mage: Fire Wand' },
   { src: '/media/monk-surge.jpg', ja: '武僧: 怒涛の衝撃波', en: 'Monk: the Surge shockwave' }
 ]
+// Where visitors come from. Each site gets its own entrance, wiki.enari-k.com/<key>, counted by Vercel Web Analytics;
+// the wiki then remembers the key (30 days, in the browser) and downloads go through /<lang>/dl/<key>-<zip> so they are counted per site too
+// (no key: "wiki"). to: the page the entrance opens; form: the answer prefilled in the feedback form's "where did you hear about it"
+export const SOURCES = {
+  yt: { to: '', form: 'YouTube' }, // trailer description and pinned comment
+  ch: { to: '', form: 'YouTube' }, // YouTube channel links
+  pmc: { to: 'download', form: 'Planet Minecraft' },
+  mm: { to: 'download', form: 'MinecraftMaps' },
+  x: { to: '', form: { ja: 'X などの SNS', en: 'X or other social media' } },
+  dm: { to: '', form: null } // messages to streamers
+}
+// entry.<number> of that question in each form (addSourceQuestion in promo/make-feedback-forms.gs logs it). Empty: no prefill
+export const FEEDBACK_SOURCE_ENTRY = { ja: '', en: '' }
 // Google Forms for playtest feedback, one per language (empty: the link is hidden)
 export const FEEDBACK_URL = {
   ja: 'https://docs.google.com/forms/d/e/1FAIpQLSctNX6ZdqsNY6fxOELsl8QeLq3_iR2T1mwyp1tIu9Ji64SFSg/viewform',

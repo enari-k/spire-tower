@@ -2,7 +2,8 @@
 title: 既知の問題
 ---
 
-import { FEEDBACK_URL, MC_VERSION } from '../../site.config.js'
+import { MC_VERSION } from '../../site.config.js'
+import { FeedbackLink } from '../../components/track'
 import { WorldVersion } from '../../components/download'
 
 # 既知の問題
@@ -29,7 +30,7 @@ import { WorldVersion } from '../../components/download'
 
 ## ここにない不具合を見つけたら
 
-<a href={FEEDBACK_URL.ja}>感想フォーム</a> から教えてください。次のことが分かると、直すのが早くなります。
+<FeedbackLink lang="ja">感想フォーム</FeedbackLink> から教えてください。次のことが分かると、直すのが早くなります。
 
 - ワールドの版 (ワールドのフォルダの `README.txt` の「作った日」)
 - 1人か何人か、職業、何階か

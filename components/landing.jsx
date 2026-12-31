@@ -1,4 +1,5 @@
 import { FEEDBACK_URL, MC_VERSION, SCREENSHOTS, TRAILER_YOUTUBE_ID } from '../site.config.js'
+import { FeedbackLink } from './track'
 import { Download } from './download'
 
 const T = {
@@ -164,7 +165,7 @@ export function Landing({ lang }) {
       </div>
 
       <div className="lp-foot">
-        {FEEDBACK_URL[lang] && <p><a className="lp-btn" href={FEEDBACK_URL[lang]}>{t.feedback}</a></p>}
+        {FEEDBACK_URL[lang] && <p><FeedbackLink lang={lang} className="lp-btn">{t.feedback}</FeedbackLink></p>}
         <p>{t.creators} <a href={`/${lang}/creators`}>{t.creatorsLink}</a></p>
       </div>
     </div>

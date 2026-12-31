@@ -22,5 +22,9 @@ npm run build    # also builds the search index (Pagefind, scripts/search-index.
 - Every other page (classes, cards, enemies, events, rest sites, shops, Ascension) is generated from the tower’s source
   by its wiki script. Don’t edit those by hand; they are overwritten on the next update
 - `site.config.js` holds the repository URL and the Minecraft version of the current release
+- Where visitors come from: each site where the wiki is linked gets its own entrance (`wiki.enari-k.com/yt`, `/pmc`, …, listed in
+  `SOURCES` in `site.config.js`). The entrance is counted by Vercel Web Analytics, the browser remembers it for 30 days, and the
+  download buttons then go through `/<lang>/dl/<site>-<zip>`, so downloads are counted per site too. The pages for these are made by
+  `node scripts/make-track-pages.mjs` (run it after changing `SOURCES`); they are hidden from the menu and the search
 
 The download worlds are release assets on GitHub, not files of this site.

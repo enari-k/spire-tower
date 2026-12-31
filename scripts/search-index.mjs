@@ -8,6 +8,7 @@ import { existsSync } from 'node:fs'
 import { open, readdir, readFile, realpath, stat } from 'node:fs/promises'
 import path from 'node:path'
 import * as pagefind from 'pagefind'
+import { SOURCES } from '../site.config.js'
 
 const SKIP_DIRS = new Set(['cache', 'node_modules', 'chunks', 'static', 'turbopack', 'types', 'trace', 'diagnostics'])
 const SKIP_EXT = /\.(js|mjs|cjs|map|json|rsc|meta|css|wasm|txt|segment\.rsc|woff2?|png|jpe?g|svg|ico)$/
@@ -65,11 +66,13 @@ function pagePath(file) {
   return m ? m[1] : null
 }
 
+// The entrances (wiki.enari-k.com/<key>) and the download-counting pages only send visitors on
+const SKIP = new RegExp('^(ja|en)/(' + Object.keys(SOURCES).join('|') + '|dl/.*)$')
 const pages = new Map()
 const where = new Map()
 for (const file of await walk('.next')) {
   const rel = pagePath(file)
-  if (!rel || pages.has(rel)) continue
+  if (!rel || pages.has(rel) || SKIP.test(rel)) continue
   let start
   try {
     start = await head(file)
