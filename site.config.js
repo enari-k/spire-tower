@@ -10,4 +10,7 @@ export const TRAILER_YOUTUBE_ID = ''
 // Images under public/, shown under the trailer, e.g. [{ src: '/media/act-map.jpg', ja: '幕の地図', en: 'The act map' }]
 export const SCREENSHOTS = []
 // Google Forms for playtest feedback, one per language (empty: the link is hidden)
-export const FEEDBACK_URL = { ja: '', en: '' }
+export const FEEDBACK_URL = {
+  ja: 'https://docs.google.com/forms/d/e/1FAIpQLSctNX6ZdqsNY6fxOELsl8QeLq3_iR2T1mwyp1tIu9Ji64SFSg/viewform',
+  en: 'https://docs.google.com/forms/d/e/1FAIpQLSd48q8t7Zt5QrCYdC_rSFVy594PmEmKMBfnv0WpME8mkkE7VQ/viewform'
+}
