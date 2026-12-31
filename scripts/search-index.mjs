@@ -1,16 +1,17 @@
 // Builds the Pagefind search index from the prerendered pages (runs after `next build`).
 //
 // Locally, Next.js writes the pages to .next/server/app/**/*.html. On Vercel, Next.js 16 runs with Vercel's
-// build adapter, which may put them elsewhere and collects public/ during `next build`. So this looks for the
-// pages in a few places and writes the index both to public/_pagefind and, when it exists, to
-// .vercel/output/static/_pagefind (the folder Vercel uploads).
+// build adapter, which stores them elsewhere under .next. So this searches .next for files that are HTML
+// pages of /ja or /en (by their content, not their name), and writes the index both to public/_pagefind and,
+// when they exist, to the folders Vercel uploads static files from.
 import { existsSync } from 'node:fs'
-import { readdir, readFile } from 'node:fs/promises'
+import { open, readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import * as pagefind from 'pagefind'
 
-const LANG_DIR = /^(ja|en)(\/|$)/
-const PAGE = /(\.prerender-fallback\.html|\.html|\.body)$/
+const SKIP_DIRS = new Set(['cache', 'node_modules', 'chunks', 'static', 'turbopack', 'types', 'trace', 'diagnostics'])
+const SKIP_EXT = /\.(js|mjs|cjs|map|json|rsc|meta|css|wasm|txt|segment\.rsc|woff2?|png|jpe?g|svg|ico)$/
+const LANG = /(?:^|\/)((?:ja|en)(?:\/[^/]+)*)$/
 
 async function walk(dir, out = []) {
   let entries
@@ -22,52 +23,61 @@ async function walk(dir, out = []) {
   for (const e of entries) {
     const p = path.join(dir, e.name)
     if (e.isDirectory()) {
-      if (e.name !== 'cache' && e.name !== 'node_modules') await walk(p, out)
-    } else if (PAGE.test(e.name)) out.push(p)
+      if (!SKIP_DIRS.has(e.name)) await walk(p, out)
+    } else if (!SKIP_EXT.test(e.name)) out.push(p)
   }
   return out
 }
 
-// Places to look, in order
-const ROOTS = ['.next/server/app', '.vercel/output/static', '.vercel/output/functions']
-
-let pages = []
-for (const root of ROOTS) {
-  const found = []
-  for (const file of await walk(root)) {
-    const rel = path.relative(root, file).split(path.sep).join('/').replace(/\.func\//, '/').replace(PAGE, '')
-    if (!LANG_DIR.test(rel)) continue
-    const html = await readFile(file, 'utf8')
-    if (!/<html[\s>]/i.test(html)) continue
-    found.push({ rel, html })
-  }
-  if (found.length) {
-    console.log(`search index: ${found.length} pages from ${root}`)
-    pages = found
-    break
+async function head(file) {
+  const fh = await open(file, 'r')
+  try {
+    const buf = Buffer.alloc(64)
+    const { bytesRead } = await fh.read(buf, 0, 64, 0)
+    return buf.subarray(0, bytesRead).toString('utf8')
+  } finally {
+    await fh.close()
   }
 }
-if (!pages.length) {
-  console.error('search index: no prerendered pages found. Looked in: ' + ROOTS.join(', '))
-  for (const d of ['.next', '.next/server', '.vercel/output']) {
-    if (existsSync(d)) console.error(`  ${d}: ${(await readdir(d)).join(' ')}`)
+
+// Page path of a file: the part from "ja" or "en" on, without extensions ("…/app/ja/classes/hunter.html" -> "ja/classes/hunter")
+function pagePath(file) {
+  const parts = path.relative('.next', file).split(path.sep)
+  parts[parts.length - 1] = parts[parts.length - 1].split('.')[0]
+  const m = parts.join('/').match(LANG)
+  return m ? m[1] : null
+}
+
+const pages = new Map()
+const where = new Map()
+for (const file of await walk('.next')) {
+  const rel = pagePath(file)
+  if (!rel || pages.has(rel)) continue
+  if (!/^\s*<!doctype html/i.test(await head(file))) continue
+  pages.set(rel, await readFile(file, 'utf8'))
+  const dir = path.dirname(path.relative('.next', file)).split(path.sep)[0]
+  where.set(dir, (where.get(dir) ?? 0) + 1)
+}
+console.log(`search index: ${pages.size} pages (${[...where].map(([d, n]) => `${n} in .next/${d}`).join(', ')})`)
+if (!pages.size) {
+  console.error('search index: no prerendered pages found under .next')
+  for (const d of ['.next/output', '.next/adapter', '.next/server/app', '.next/server/app/ja']) {
+    if (existsSync(d)) console.error(`  ${d}: ${(await readdir(d)).slice(0, 40).join(' ')}`)
   }
   process.exit(1)
 }
 
-const seen = new Set()
 const { index } = await pagefind.createIndex({})
-for (const { rel, html } of pages) {
-  if (seen.has(rel)) continue
-  seen.add(rel)
+for (const [rel, html] of pages) {
   const { errors } = await index.addHTMLFile({ sourcePath: `${rel}.html`, content: html })
   if (errors.length) console.error(`  ${rel}: ${errors.join('; ')}`)
 }
 const outputs = ['public/_pagefind']
-if (existsSync('.vercel/output/static')) outputs.push('.vercel/output/static/_pagefind')
+for (const d of ['.vercel/output/static', '.next/output/static']) if (existsSync(d)) outputs.push(`${d}/_pagefind`)
 for (const outputPath of outputs) {
   const { errors } = await index.writeFiles({ outputPath })
   if (errors.length) throw new Error(errors.join('; '))
-  console.log(`search index: wrote ${outputPath} (${seen.size} pages)`)
+  console.log(`search index: wrote ${outputPath}`)
 }
+if (existsSync('.next/output')) console.log(`  .next/output: ${(await readdir('.next/output')).join(' ')}`)
 await pagefind.close()
