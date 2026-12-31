@@ -1,0 +1,9 @@
+/* Card tables: keep the name, rarity and type columns on one line (the effect columns wrap) */
+.cards td:nth-child(-n + 3),
+.cards th:nth-child(-n + 3) {
+  white-space: nowrap;
+}
+.cards td,
+.cards th {
+  vertical-align: top;
+}

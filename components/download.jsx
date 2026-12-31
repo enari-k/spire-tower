@@ -1,0 +1,28 @@
+import { MC_VERSION, RELEASES, zipUrl } from '../site.config.js'
+
+const T = {
+  ja: { ja: '日本語版をダウンロード', en: '英語版 (English) をダウンロード', all: 'すべての版 (GitHub のリリース)' },
+  en: { en: 'Download the English edition', ja: 'Download the Japanese edition (日本語版)', all: 'All versions (GitHub releases)' }
+}
+
+const box = { display: 'inline-block', padding: '0.6em 1.1em', margin: '0.3em 0.6em 0.3em 0', borderRadius: 8, fontWeight: 600, textDecoration: 'none' }
+
+// The ZIPs are served by GitHub (release assets), not by this site
+export function Download({ lang }) {
+  const t = T[lang]
+  const order = lang === 'en' ? ['en', 'ja'] : ['ja', 'en']
+  return (
+    <div style={{ margin: '1em 0' }}>
+      {order.map((l, i) => (
+        <a key={l} href={zipUrl(l)} style={{ ...box, background: i === 0 ? '#2563eb' : 'transparent', color: i === 0 ? '#fff' : 'inherit', border: '1px solid #2563eb' }}>
+          {t[l]}
+        </a>
+      ))}
+      <div style={{ marginTop: '0.4em' }}><a href={RELEASES}>{t.all}</a></div>
+    </div>
+  )
+}
+
+export function Version() {
+  return MC_VERSION
+}

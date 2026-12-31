@@ -1,0 +1,44 @@
+---
+title: Download
+---
+
+import { Download, Version } from '../../components/download'
+
+# Download
+
+The Tower of Trials world is on GitHub releases (this site doesn’t host it).
+There is an English and a Japanese edition. They are the same world; only the text in the game differs.
+
+<Download lang="en" />
+
+## What you need
+
+- Minecraft **Java Edition <Version />** (Bedrock Edition is not supported)
+- No mods or plugins (it runs on data packs only)
+
+## How to install
+
+1. Open the ZIP and put the `spire_tower_en` folder (`spire_tower` for the Japanese edition) into your saves folder
+   - On Windows, press Win+R and open `%appdata%\.minecraft\saves`. If your launcher uses another game folder, use its saves
+2. Start the game and open “Tower of Trials” in Singleplayer
+3. You start in the lobby (a square floating over the void). See [How to play](/en/rules) and the text in the lobby
+
+### Playing with 2-4 people
+
+- The host opens the world and uses “Open to LAN”
+- Or use it as the `world` folder of a Java Edition server (on the same Minecraft version)
+
+The world is in Adventure mode (you can’t break blocks), and cheats are off.
+
+## Differences from the server edition
+
+The tower was made for a friends’ Minecraft server, which also runs a plugin of its own besides the data pack.
+This edition copies what the plugin does with a data pack (`spire_dist`). It plays the same, but a few things look or work slightly differently:
+
+- The Necromancer’s bone servant looks like a skeleton (a drowned on the server). When it switches targets or taunts, the servant or the enemy flashes red for a moment
+- When there is nothing to fight, the servant doesn’t walk after you; it moves to your side when it gets too far away
+- “Cover” works by giving the Necromancer Resistance while the servant is near, with the servant taking the part that was blocked
+- “Substitute” only works while you hold the “Bone of Sacrifice” in your offhand (it is put there by itself while the servant is near and your offhand is empty)
+- Allies’ arrows bounce off friendly wolves, golems and the servant instead of passing through (they do no harm)
+- A Monk in Calm stance blocks enemy arrows and spells by removing them when they come close
+- The damage of enemy Harming potions (half of vanilla on the server) is set roughly by how close they break
