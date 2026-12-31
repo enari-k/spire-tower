@@ -8,7 +8,15 @@ export const MC_VERSION = '26.3'
 // Landing page media. Leave empty until they exist (the sections are hidden)
 export const TRAILER_YOUTUBE_ID = ''
 // Images under public/, shown under the trailer, e.g. [{ src: '/media/act-map.jpg', ja: '幕の地図', en: 'The act map' }]
-export const SCREENSHOTS = []
+// Cut from play recordings (promo/film, Japanese tower, chat blurred). 3 per row: features, then classes in game order
+export const SCREENSHOTS = [
+  { src: '/media/pick-a-card.jpg', ja: '勝つたびに、3枚から1枚選ぶ', en: 'Pick 1 of 3 cards after every win' },
+  { src: '/media/sinking-vault.jpg', ja: '？の部屋: 沈む宝物庫', en: 'A ? room: the Sinking Vault' },
+  { src: '/media/magma-king.jpg', ja: '番人: 溶岩の王', en: 'Boss: the Magma King' },
+  { src: '/media/hunter-explosive-arrow.jpg', ja: '狩人: 爆裂矢', en: 'Hunter: Explosive Arrow' },
+  { src: '/media/mage-fire-wand.jpg', ja: '魔術師: 火の杖', en: 'Mage: Fire Wand' },
+  { src: '/media/monk-surge.jpg', ja: '武僧: 怒涛の衝撃波', en: 'Monk: the Surge shockwave' }
+]
 // Google Forms for playtest feedback, one per language (empty: the link is hidden)
 export const FEEDBACK_URL = {
   ja: 'https://docs.google.com/forms/d/e/1FAIpQLSctNX6ZdqsNY6fxOELsl8QeLq3_iR2T1mwyp1tIu9Ji64SFSg/viewform',
