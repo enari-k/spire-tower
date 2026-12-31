@@ -31,7 +31,7 @@ export const SOURCES = {
   dm: { to: '', form: null } // messages to streamers
 }
 // entry.<number> of that question in each form (addSourceQuestion in promo/make-feedback-forms.gs logs it). Empty: no prefill
-export const FEEDBACK_SOURCE_ENTRY = { ja: '', en: '' }
+export const FEEDBACK_SOURCE_ENTRY = { ja: 'entry.1389374561', en: 'entry.1704114516' }
 // Google Forms for playtest feedback, one per language (empty: the link is hidden)
 export const FEEDBACK_URL = {
   ja: 'https://docs.google.com/forms/d/e/1FAIpQLSctNX6ZdqsNY6fxOELsl8QeLq3_iR2T1mwyp1tIu9Ji64SFSg/viewform',
