@@ -17,10 +17,34 @@ import { Download, Version } from '../../components/download'
 
 ## 入れ方
 
-1. ZIP を展開する (右クリック →「すべて展開」)。できたフォルダ (`spire-tower-ja`。中に `level.dat` がある) を、フォルダごと saves フォルダに入れる
-   - Windows なら Win+R で `%appdata%\.minecraft\saves` を開く。ランチャーでゲームのフォルダを変えているなら、そちらの saves
+1. ZIP を展開する。できたフォルダ (`spire-tower-ja`。中に `level.dat` がある) を、フォルダごと saves フォルダに入れる (パソコンごとのやり方は下)
 2. ゲームを起動し、シングルプレイで「試練の塔」(英語版は「Tower of Trials」) を開く
 3. ロビー (奈落に浮かぶ広場) から始まります。遊び方は [遊び方](/ja/rules) とロビーの説明の文字に
+
+### Windows
+
+1. ZIP を右クリック →「すべて展開」→「展開」。`spire-tower-ja` フォルダができる
+2. Win+R を押し、`%appdata%\.minecraft\saves` と入れて Enter
+3. できたフォルダを、開いた saves フォルダに入れる
+
+### Mac
+
+1. ZIP をダブルクリックすると、同じ場所に `spire-tower-ja` フォルダができる。Safari で落とすと、ダウンロードフォルダにもうフォルダができていることがあります (それを使ってかまいません)
+2. Finder で「移動」→「フォルダへ移動…」(⇧⌘G) を開き、`~/Library/Application Support/minecraft/saves` と入れて return
+3. できたフォルダを、開いた saves フォルダに入れる
+
+### Linux
+
+1. ファイルマネージャーで ZIP を右クリック →「ここに展開」など。たいてい `spire-tower-ja` フォルダができる。中身がばらばらに出てきたら、新しいフォルダを作ってまとめる
+   - 端末なら `unzip spire-tower-ja.zip -d spire-tower-ja` (ZIP の中身はフォルダに包まれていないので、`-d` で入れ先のフォルダを決める)
+2. saves フォルダは `~/.minecraft/saves`。隠しフォルダなので、ファイルマネージャーで Ctrl+L を押してこの場所を入れると開ける
+   - Flatpak で入れたランチャーなら `~/.var/app/com.mojang.Minecraft/.minecraft/saves`
+3. できたフォルダを saves に入れる
+
+### saves フォルダが見つからないとき
+
+- どのパソコンでも、ランチャーの「起動構成」で使う構成にマウスを乗せると出るフォルダのボタンで、ゲームのフォルダが開きます。その中の saves に入れます (ランチャーでゲームのフォルダを変えているときも、これで開けます)
+- saves がまだないときは、一度ゲームを起動してシングルプレイの画面を開くか、自分で `saves` という名前のフォルダを作ります
 
 ### 2〜4人で遊ぶとき
 

@@ -29,7 +29,7 @@ const T = {
     ],
     downloadTitle: 'ダウンロードと入れ方',
     steps: [
-      'ZIP を展開 (右クリック →「すべて展開」) し、できたフォルダごと saves フォルダに入れる (Windows は Win+R で %appdata%\\.minecraft\\saves)',
+      'ZIP を展開し、できたフォルダごと saves フォルダに入れる (Windows・Mac・Linux それぞれの場所は「くわしい入れ方」に)',
       `Minecraft Java 版 ${MC_VERSION} を起動し、シングルプレイで「試練の塔」を開く`,
       'ロビーの金色の床に乗れば出発。友だちとは「LAN に公開」で'
     ],
@@ -72,7 +72,7 @@ const T = {
     ],
     downloadTitle: 'Download and install',
     steps: [
-      'Extract the ZIP (right-click → “Extract All”) and put the whole folder you get into your saves folder (on Windows: Win+R, %appdata%\\.minecraft\\saves)',
+      'Extract the ZIP and put the whole folder you get into your saves folder (where it is on Windows, Mac and Linux: see the full install guide)',
       `Start Minecraft Java Edition ${MC_VERSION} and open “Tower of Trials” in Singleplayer`,
       'Step on the golden floor in the lobby to set off. Play with friends via Open to LAN'
     ],
