@@ -5,7 +5,7 @@
 // pages of /ja or /en (by their content, not their name), and writes the index both to public/_pagefind and,
 // when they exist, to the folders Vercel uploads static files from.
 import { existsSync } from 'node:fs'
-import { open, readdir, readFile } from 'node:fs/promises'
+import { open, readdir, readFile, realpath, stat } from 'node:fs/promises'
 import path from 'node:path'
 import * as pagefind from 'pagefind'
 
@@ -13,7 +13,16 @@ const SKIP_DIRS = new Set(['cache', 'node_modules', 'chunks', 'static', 'turbopa
 const SKIP_EXT = /\.(js|mjs|cjs|map|json|rsc|meta|css|wasm|txt|segment\.rsc|woff2?|png|jpe?g|svg|ico)$/
 const LANG = /(?:^|\/)((?:ja|en)(?:\/[^/]+)*)$/
 
+// Vercel's .next has symbolic links to folders: follow them, but visit each real folder once
+const visited = new Set()
 async function walk(dir, out = []) {
+  try {
+    const real = await realpath(dir)
+    if (visited.has(real)) return out
+    visited.add(real)
+  } catch {
+    return out
+  }
   let entries
   try {
     entries = await readdir(dir, { withFileTypes: true })
@@ -22,7 +31,15 @@ async function walk(dir, out = []) {
   }
   for (const e of entries) {
     const p = path.join(dir, e.name)
-    if (e.isDirectory()) {
+    let isDir = e.isDirectory()
+    if (e.isSymbolicLink()) {
+      try {
+        isDir = (await stat(p)).isDirectory()
+      } catch {
+        continue
+      }
+    }
+    if (isDir) {
       if (!SKIP_DIRS.has(e.name)) await walk(p, out)
     } else if (!SKIP_EXT.test(e.name)) out.push(p)
   }
@@ -53,7 +70,13 @@ const where = new Map()
 for (const file of await walk('.next')) {
   const rel = pagePath(file)
   if (!rel || pages.has(rel)) continue
-  if (!/^\s*<!doctype html/i.test(await head(file))) continue
+  let start
+  try {
+    start = await head(file)
+  } catch {
+    continue
+  }
+  if (!/^\s*<!doctype html/i.test(start)) continue
   pages.set(rel, await readFile(file, 'utf8'))
   const dir = path.dirname(path.relative('.next', file)).split(path.sep)[0]
   where.set(dir, (where.get(dir) ?? 0) + 1)
