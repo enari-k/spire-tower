@@ -14,20 +14,37 @@ export function savedSource() {
   return null
 }
 
-// Run go() once Vercel Web Analytics has had time to send this page's view, or after 1.5 s (script blocked or not enabled)
+// Run go() once Vercel Web Analytics has sent this page's view (the fetch to its data-view-endpoint has finished),
+// at once if its script fails to load (blocked), and after 4 s at the latest (Analytics off, slow phone)
 function afterCounted(go) {
   let done = false
-  const once = () => { if (!done) { done = true; go() } }
-  const started = Date.now()
+  const timers = []
+  let obs
+  const once = () => {
+    if (done) return
+    done = true
+    timers.forEach(clearTimeout)
+    obs?.disconnect()
+    go()
+  }
+  timers.push(setTimeout(once, 4000))
+  const watch = script => {
+    const endpoint = script.dataset.viewEndpoint
+    script.addEventListener('error', once)
+    if (!endpoint || typeof PerformanceObserver === 'undefined') return
+    const sent = list => list.getEntries().some(e => new URL(e.name, location.href).pathname === endpoint)
+    if (sent(performance)) return once()
+    obs = new PerformanceObserver(list => { if (sent(list)) once() })
+    obs.observe({ type: 'resource', buffered: true })
+  }
+  const find = () => document.querySelector('script[data-sdkn^="@vercel/analytics"]')
+  const s = find()
+  if (s) return watch(s)
   const poll = setInterval(() => {
-    const s = document.querySelector('script[src*="insights/script"],script[src*="vercel-scripts"]')
-    if (s) {
-      clearInterval(poll)
-      s.addEventListener('load', () => setTimeout(once, 300))
-      s.addEventListener('error', once)
-    } else if (Date.now() - started > 1500) clearInterval(poll)
+    const s = find()
+    if (s) { clearInterval(poll); watch(s) }
   }, 50)
-  setTimeout(once, 1500)
+  timers.push(setTimeout(() => clearInterval(poll), 4000))
 }
 
 const T = {
