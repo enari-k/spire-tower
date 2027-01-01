@@ -121,7 +121,7 @@ export function Landing({ lang }) {
         <div className="lp-shots" aria-label={t.shots}>
           {SCREENSHOTS.map(s => (
             <figure key={s.src}>
-              <img src={s.src} alt={s[lang] ?? ''} loading="lazy" />
+              <img src={(lang === 'en' && s.srcEn) || s.src} alt={s[lang] ?? ''} loading="lazy" />
               <figcaption>{s[lang]}</figcaption>
             </figure>
           ))}

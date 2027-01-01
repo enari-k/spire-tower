@@ -10,14 +10,15 @@ export const WORLD_VERSION = { name: '1.0.3', date: '2027-01-01' }
 // Landing page media. Leave empty until they exist (the sections are hidden)
 export const TRAILER_YOUTUBE_ID = ''
 // Images under public/, shown under the trailer, e.g. [{ src: '/media/act-map.jpg', ja: '幕の地図', en: 'The act map' }]
-// Cut from play recordings (promo/film, Japanese tower, chat blurred). 3 per row: features, then classes in game order
+// Cut from play recordings (promo/film, chat blurred). 3 per row: features, then classes in game order.
+// src: the Japanese page (Japanese tower), srcEn: the English page (English tower, promo/film/edit/make-shots-en.mjs). en: the caption of srcEn
 export const SCREENSHOTS = [
-  { src: '/media/pick-a-card.jpg', ja: '勝つたびに、3枚から1枚選ぶ', en: 'Pick 1 of 3 cards after every win' },
-  { src: '/media/sinking-vault.jpg', ja: '？の部屋: 沈む宝物庫', en: 'A ? room: the Sinking Vault' },
-  { src: '/media/magma-king.jpg', ja: '番人: 溶岩の王', en: 'Boss: the Magma King' },
-  { src: '/media/hunter-explosive-arrow.jpg', ja: '狩人: 爆裂矢', en: 'Hunter: Explosive Arrow' },
-  { src: '/media/mage-fire-wand.jpg', ja: '魔術師: 火の杖', en: 'Mage: Fire Wand' },
-  { src: '/media/monk-surge.jpg', ja: '武僧: 怒涛の衝撃波', en: 'Monk: the Surge shockwave' }
+  { src: '/media/pick-a-card.jpg', srcEn: '/media/pick-a-card-en.jpg', ja: '勝つたびに、3枚から1枚選ぶ', en: 'Pick 1 of 3 cards after every win' },
+  { src: '/media/sinking-vault.jpg', srcEn: '/media/sinking-vault-en.jpg', ja: '？の部屋: 沈む宝物庫', en: 'A ? room: the Sinking Vault' },
+  { src: '/media/magma-king.jpg', srcEn: '/media/tower-warden-en.jpg', ja: '番人: 溶岩の王', en: 'Boss: the Tower Warden' },
+  { src: '/media/hunter-explosive-arrow.jpg', srcEn: '/media/hunter-golem-en.jpg', ja: '狩人: 爆裂矢', en: 'Hunter: a crossbow and an iron golem companion' },
+  { src: '/media/mage-fire-wand.jpg', srcEn: '/media/mage-fire-wand-en.jpg', ja: '魔術師: 火の杖', en: 'Mage: Fire Wand' },
+  { src: '/media/monk-surge.jpg', srcEn: '/media/monk-wrath-en.jpg', ja: '武僧: 怒涛の衝撃波', en: 'Monk: entering Wrath stance' }
 ]
 // Where visitors come from. Each site gets its own entrance, wiki.enari-k.com/<key>, counted by Vercel Web Analytics;
 // the wiki then remembers the key (30 days, in the browser) and downloads go through /<lang>/dl/<key>-<zip> so they are counted per site too
