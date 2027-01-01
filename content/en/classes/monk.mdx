@@ -8,13 +8,15 @@ title: "Monk"
 
 ## Mechanic: Ki and Stances
 
-Starts with a mace (hit while falling from a height to smash). Starts in Calm stance. In Calm, Ki builds by 1 each time you hit or get hit and every 2s; at 10 you enter Wrath stance. In Wrath, Ki drops by 1 each hit and every 2s; at 0 you go back to Calm. Calm: 20% less damage taken, immune to projectiles like arrows and spells, heals a little on entering. Wrath: attack damage +50%, Absorption on entering (8 HP shield, 10s)
+Starts with a mace (hit while falling from a height to smash). Jumps high in fights (about 3 blocks). Starts in Calm stance. Each melee hit while falling from a jump (a Slam) swaps Calm and Wrath. Ki builds the longer you stay in one stance (by 1 each hit and every 2s, up to 10; back to 0 when the stance changes). Calm: 20% less damage taken, immune to projectiles like arrows and spells, heals a little on entering. Wrath: attack damage +50%, armor -4, Absorption on entering (8 HP shield, 10s). The heal and the shield on entering come at most 1 time every 5s
 
 **Weakness**: Max HP -2
 
 The top two cards of each reward pick, and the 1st, 3rd and 5th cards in shops, are class cards. Sorted by archetype. An “upgrade” is an extra effect on top of the original card, chosen with “Forge” at a rest site.
 
-## Wrath (18)
+## Wrath (15)
+
+Stay in Wrath stance and keep hitting harder.
 
 <div className="cards">
 
@@ -25,23 +27,22 @@ The top two cards of each reward pick, and the 1st, 3rd and 5th cards in shops, 
 | **Hot Blood** | Common | Power | Each kill in Wrath stance heals you 2 HP over 5s | — |
 | **Flurry** | Common | Trait | Attack speed +10% | — |
 | **Spark of Fury** | Common | Power | Each time you enter Wrath stance, attack damage +3 for 5s | — |
-| **Flying Kick** | Common | Power | You can jump high in combat (about 3 blocks). Melee hits while falling from a jump deal +2 damage, plus +1 per 1 blocks fallen (up to 5 in total) | Enemies you hit in melee while falling from a jump nearly freeze for 2s (not bosses) |
 | **Charge** | Common | Power | In Wrath stance, melee hits while sprinting deal +3 damage | — |
 | **Peak of Wrath** | Uncommon | Power | Wrath stance’s attack bonus goes from +50% to +80% | — |
 | **Stomp** | Uncommon | Power | In Wrath stance, melee hits have a 25% chance to also deal 3 damage to enemies around the target (2.5 blocks) | — |
 | **Shatter** | Uncommon | Power | In Wrath stance, +4 damage to enemies at half HP or less | — |
-| **Lasting Fury** | Uncommon | Power | Each kill in Wrath stance gives back 2 Ki (Wrath lasts longer) | — |
+| **Mounting Rage** | Uncommon | Power | In Wrath stance, melee hits deal extra damage to that enemy (+1 per 2 Ki stored; +5 at 10 Ki) | — |
 | **Reckless Stance** | Uncommon | Pact | In Wrath stance, each melee hit deals +3 damage, but max HP -4 | — |
-| **Falling Star** | Uncommon | Power | You can jump high in combat (about 3 blocks). In Wrath stance, melee hits while falling from a jump deal 4 damage to every enemy around the target (3 blocks) | — |
 | **War God** | Rare | Power | In Wrath stance, each melee hit deals +4 damage | — |
 | **Surge** | Rare | Power | Each time you enter Wrath stance, deal 6 damage to every enemy around you (4 blocks) | — |
 | **Selflessness** | Rare | Power | Armor +4 in Wrath stance. Entering Wrath gives 2× the Absorption (16 HP) | — |
-| **Frenzy Stance** | Rare | Power | In Wrath stance, attack speed +30%, and 1 of every 3 melee hits cost no Ki | In Wrath stance, Ki no longer drains over time (only melee hits use it) |
-| **Sky Splitter** | Rare | Power | Flying Kick’s bonus damage is multiplied by 2 (up to 10) | — |
+| **Frenzy Stance** | Rare | Power | In Wrath stance, attack speed +30%. While Ki is full (10), melee hits deal another +4 damage | In Wrath stance, Ki builds by 2 instead of 1 every 2s |
 
 </div>
 
 ## Calm (23)
+
+Stay in Calm stance to cut the damage you take and protect your allies.
 
 <div className="cards">
 
@@ -54,26 +55,28 @@ The top two cards of each reward pick, and the 1st, 3rd and 5th cards in shops, 
 | **Still Water Guard** | Common | Power | In Calm stance, enemies you hit in melee are slowed for 2s | — |
 | **Supple Body** | Common | Trait | Max HP +2. Harder to push back (knockback resistance +30%) | — |
 | **Steady Breath** | Common | Power | In Calm stance, melee hits give +1 more Ki | — |
-| **Sky Ki** | Common | Power | You can jump high in combat (about 3 blocks). In Calm stance, melee hits while falling from a jump give +2 more Ki | — |
+| **Sky Ki** | Common | Power | In Calm stance, Slams don’t change your stance; you gain 2 more Ki instead (stay in Calm) | — |
 | **Sprint Ki** | Common | Power | In Calm stance, melee hits while sprinting give +2 more Ki | — |
 | **Flow of Ki** | Uncommon | Power | In Calm stance, each time you take damage, the attacker is slowed for 3s | — |
 | **Returning Palm** | Uncommon | Power | In Calm stance, each time you take damage, deal 4 damage back to the attacker | Returning Palm deals more damage for each Ki you have |
-| **Deep Calm** | Uncommon | Power | Calm stance’s damage reduction goes from 20% to 40% | At full Ki you stay in Calm stance instead of entering Wrath. In Calm, armor +3 with 5+ Ki; at full Ki another +3, and each melee hit deals 3 damage to every enemy around you (3 blocks) |
+| **Deep Calm** | Uncommon | Power | Calm stance’s damage reduction goes from 20% to 40% | In Calm stance, armor +3 at 5 Ki or more. At full Ki, another +3, and each melee hit deals 3 damage to all enemies around you (3 blocks) |
 | **Stored Ki** | Uncommon | Power | Each time you take damage in Calm stance, gain +2 more Ki | — |
 | **Unshakable Mind** | Uncommon | Trait | Armor +2, armor toughness +2 | — |
 | **Mercy** | Uncommon | Power | Each kill in Calm stance heals you and allies around you (10 blocks) 2 HP over 5s | — |
 | **Foresight** | Uncommon | Power | In Calm stance, if you haven’t taken damage for 5s, gain +2 more Ki every 2s | — |
 | **Wind Reading** | Uncommon | Power | In Calm stance, jumping with an enemy within 5 blocks gives +1 Ki | — |
-| **Mountain Stance** | Uncommon | Power | At full Ki you stay in Calm stance instead of entering Wrath. In Calm stance, armor +1 for every 2 Ki you have (up to 5) | — |
+| **Mountain Stance** | Uncommon | Power | In Calm stance, armor +1 per 2 Ki stored (up to 5) | — |
 | **Fa Jin** | Uncommon | Power | A melee hit at full Ki in Calm stance spends all your Ki and deals damage equal to the Ki spent to every enemy around you (4 blocks) | — |
 | **Sanctuary** | Rare | Power | In Calm stance, allies around you (10 blocks) also take 20% less damage | — |
 | **Mirror-Still Mind** | Rare | Power | The heal when you enter Calm stance (5s) works 2× as fast | — |
-| **From Stillness to Motion** | Rare | Power | When you enter Wrath stance with 80%+ of your max HP, attack damage +3 for 10s | — |
+| **Perfect Calm** | Rare | Power | In Calm stance while Ki is full (10), armor +4 and melee hits deal +4 damage | — |
 | **Iron Shirt** | Rare | Pact | Calm stance reduces damage by 20% more, but attack damage -1 | — |
 
 </div>
 
-## Shift (19)
+## Shift (22)
+
+Land Slams to switch stance again and again; every switch sends out a shockwave or protects you.
 
 <div className="cards">
 
@@ -83,20 +86,23 @@ The top two cards of each reward pick, and the 1st, 3rd and 5th cards in shops, 
 | **Switching Strike** | Common | Power | For 3s after a stance change, each melee hit deals +2 damage | Your first melee hit after a stance change deals +8 damage |
 | **Ever-Changing** | Common | Power | Each stance change gives you Absorption (4 HP shield, 4s) | — |
 | **Yin and Yang** | Common | Power | Each stance change makes you regenerate strongly for 3s | — |
-| **Somersault** | Common | Power | You can jump high in combat (about 3 blocks). Melee hits while falling from a jump change your stance sooner (+1 more Ki in Calm, -1 more Ki in Wrath) | For 2s after you jump, you take 40% less damage (1× every 5s) |
-| **Quick Change** | Uncommon | Power | Your Ki cap goes from 10 to 8 (you enter Wrath sooner, but it also ends sooner) | Each kill gives +2 Ki in Calm stance, or gives back 1 Ki in Wrath stance |
+| **Flying Kick** | Common | Power | A Slam (a melee hit while falling from a jump) deals +2 damage to that enemy, plus +1 per 1 block fallen (up to 5 in total) | Enemies you hit in melee while falling from a jump nearly freeze for 2s (not bosses) |
+| **Somersault** | Common | Power | Each Slam (a melee hit while falling from a jump) lets you jump higher for 2s (about 5 blocks; easier to chain Slams) | For 2s after you jump, you take 40% less damage (1× every 5s) |
+| **Chain Slam** | Uncommon | Power | When a Slam switches your stance, that Slam deals +4 damage to the enemy | When a Slam switches your stance, it deals another +3 damage (+7 in total) |
 | **Shift Impact** | Uncommon | Power | Each stance change deals 3 damage to every enemy around you (3.5 blocks) | Enemies hit by Shift Impact (within 4 blocks) are slowed a lot for 2s |
 | **Seal of Yin and Yang** | Uncommon | Power | Each stance change Marks 1 nearby unmarked enemies (12 blocks; for 8s they take +2 damage) | — |
 | **Heaven-Earth Reversal** | Uncommon | Power | Each stance change pushes back enemies around you (4 blocks) | — |
 | **Stance Master** | Uncommon | Power | Each stance change adds +1 melee damage, stacking (up to 6; back to 0 when you clear a room) | — |
-| **First-Move Stance** | Uncommon | Power | Start fights in Wrath stance instead of Calm (with full Ki) | — |
-| **Crane Dance** | Uncommon | Power | You can jump high in combat (about 3 blocks). For 3s after a stance change you jump even higher (about 5 blocks) and get very fast (movement speed +40%) | — |
+| **First-Move Stance** | Uncommon | Power | Start fights in Wrath stance instead of Calm | — |
+| **Falling Star** | Uncommon | Power | A Slam (a melee hit while falling from a jump) deals 4 damage to all enemies around the target (3 blocks) | — |
+| **Crane Dance** | Uncommon | Power | For 3s after your stance changes, you jump higher (about 5 blocks) and move much faster (movement speed +40%) | — |
 | **Thousand Forms** | Rare | Power | Each stance change deals 6 damage to every enemy around you (4 blocks) | — |
-| **Swift Shift** | Rare | Power | Your Ki cap is 2 lower (6 with Quick Change) | — |
+| **Swift Shift** | Rare | Power | Each time your stance changes, all enemies around you (3 blocks) can barely move for 1s (not bosses) | — |
 | **Two Sides of One** | Rare | Power | Attack damage +20% in Calm stance too | — |
 | **Combined Technique** | Rare | Power | For 3s after a stance change, you take 40% less damage | — |
 | **State of Emptiness** | Rare | Skill | Fires by itself when your HP drops to 30% or less: switches you to Calm stance at once, and you take 60% less damage for 5s (1× every 45s) | — |
 | **Instant Shift** | Rare | Skill | Fires by itself when 2+ enemies are within 4 blocks: switches your stance at once (1× every 15s) | — |
+| **Sky Splitter** | Rare | Power | Flying Kick’s bonus damage is multiplied by 2 (up to 10) | — |
 | **Heaven’s Wheel** | Rare | Power | Within 3s of a stance change, melee hits while falling or sprinting deal +6 damage | — |
 
 </div>
