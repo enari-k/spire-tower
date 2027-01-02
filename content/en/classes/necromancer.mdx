@@ -6,17 +6,17 @@ title: "Necromancer"
 
 # Necromancer
 
-## Mechanic: Bone Servant
+## Mechanic: Bone Servant and Soulfire Wand
 
-Starts with an axe (long 1.5s swing cooldown). When a fight starts, 1 bone servant appears and chases the enemies you hit (otherwise enemies within 10 blocks of you). If the servant falls it comes back in 8s, and it heals half its HP each enemy wave. It gets stronger each act (HP 32 and attack damage 6 at first). A servant near you (within 12 blocks) takes 15% of the damage enemies deal to you. Each time you or the servant kill an enemy, you heal 3 HP
+Starts with an axe (slow: 1.5s between swings) and a Soulfire Wand in the offhand. When a fight starts, 1 bone servant appears and goes after the enemies you hit (or, if there are none, enemies within 10 blocks of you). The Soulfire Wand spends the servant’s HP (30% of its max) to deal 20 damage to every enemy within 3 blocks of where you aim (cooldown 3s, +20% power each act). If that is not enough, it uses up the rest: the servant falls, and the shot is 1.5× as strong. Use it with the axe in hand by drawing and releasing it like a bow (on Bedrock, hold the wand to use it). A fallen servant comes back after 8s, and each enemy wave heals it by half its HP. It gets stronger each act (at first 32 HP and 6 attack damage). A servant near you (within 12 blocks) takes 15% of the damage enemies deal to you. Each enemy you or the servant kill heals you 3 HP
 
 **Weakness**: Max HP -2
 
 The top two cards of each reward pick, and the 1st, 3rd and 5th cards in shops, are class cards. Sorted by archetype. An “upgrade” is an extra effect on top of the original card, chosen with “Forge” at a rest site.
 
-## Bone Knight (19)
+## Master & Servant (23)
 
-Power up your Bone Servant and let it do the fighting.
+Power up your Bone Servant, attack the same enemy together, and fight side by side.
 
 <div className="cards">
 
@@ -24,71 +24,70 @@ Power up your Bone Servant and let it do the fighting.
 |---|---|---|---|---|
 | **Bone Blade** | Common | Power | Servant attack damage +2 | Also, servant attack damage +3 (+5 in total) |
 | **Marrow** | Common | Power | Servant max HP +10 | — |
-| **Bone Quickness** | Common | Power | The servant attacks 0.15s faster (normally 1 per 0.8s) | — |
 | **Bone Hound** | Common | Power | Enemies hit by the servant are slowed for 2s | Also, slowed enemies deal less damage for 2s |
-| **Rending Bone** | Common | Power | Each servant hit has a 25% chance to put a Mark of Ruin on the enemy (for 5s it takes +3 damage from everyone) | — |
-| **Bone Coin** | Common | Power | Each kill by the servant gives +2 gold | — |
-| **Assault** | Common | Power | Each enemy wave, the servant gets faster for 6s and gains +3 attack damage | — |
+| **Mark of the Bond** | Common | Power | Servant hits on the enemy you hit in melee (the one it targets) deal +3 damage | Also, each of those hits heals the servant 2 HP |
+| **Bloodsucker** | Common | Power | The heal when you or the servant kill an enemy goes from 3 HP to 5 | — |
+| **Faithful Bone** | Common | Power | While near the servant (4 blocks), your melee hits deal +2 damage | — |
+| **Shared Life** | Common | Power | Each enemy you kill (with the Soulfire Wand too) heals the servant 4 HP | Also, each kill of yours gives the servant +3 attack damage for 3s |
+| **Taunting Bone** | Common | Power | Enemies around the servant (5 blocks) target the servant | The range at which the servant draws enemies goes from 5 to 8 blocks |
 | **Sweeping Bone** | Uncommon | Power | Servant hits also deal 3 damage to other enemies around the target (2.5 blocks) | Also, enemies hit by the sweep are slowed for 2s |
 | **Bone Frenzy** | Uncommon | Power | The servant attacks 0.25s faster (1 per 0.8s → 1 per 0.55s) | — |
 | **Giant Bone** | Uncommon | Power | The servant grows (1.25×), max HP +16, attack damage +2. Its size also gives it a little more reach | — |
 | **Big-Game Bone** | Uncommon | Power | The servant deals +4 damage to elites and bosses | — |
 | **Bone Execution** | Uncommon | Power | Servant hits on enemies at half HP or less deal +4 damage | — |
 | **Scent of Blood** | Uncommon | Power | Each kill by the servant heals it 6 HP and gives it +3 attack damage for 4s | — |
-| **Bone March** | Uncommon | Power | Servant movement speed +25%, attack damage +1 | — |
-| **Crushing Bone** | Uncommon | Power | Enemies hit by the servant deal less damage for 4s | — |
-| **Bone Champion** | Rare | Power | Servant attack damage +4, max HP +20 | — |
-| **Twin Bone Swords** | Rare | Power | 1 of every 2 servant hits strike twice for the same damage | — |
-| **Dance of Death** | Rare | Power | Each kill by the servant deals 6 damage to every enemy around it (4 blocks) | — |
-| **Undying Legion** | Rare | Skill | Fires by itself when 3+ enemies are within 8 blocks: for 8s the servant attacks 1.5× as fast with +6 attack damage (1× every 15s) | — |
-
-</div>
-
-## Bond (21)
-
-Attack the same enemy as your servant and fight together.
-
-<div className="cards">
-
-| Name | Rarity | Type | Effect | Upgrade (+) |
-|---|---|---|---|---|
-| **Mark of the Bond** | Common | Power | Servant hits on the enemy you hit in melee (the one it targets) deal +3 damage | Also, each of those hits heals the servant 2 HP |
-| **Bloodsucker** | Common | Power | The heal when you or the servant kill an enemy goes from 3 HP to 5 | — |
-| **Follow-Through** | Common | Trait | Attack speed +10% | — |
-| **Reaper’s Step** | Common | Trait | Movement speed +8% | — |
-| **Faithful Bone** | Common | Power | While near the servant (4 blocks), your melee hits deal +2 damage | — |
-| **Shared Life** | Common | Power | Each kill of yours heals the servant 4 HP | Also, each kill of yours gives the servant +3 attack damage for 3s |
-| **Recall** | Common | Power | When the servant falls, it comes back after 4s instead of 8s | — |
 | **Soul Chain** | Uncommon | Power | Each servant hit has a 25% chance to heal you a little (+2) | — |
 | **Teamwork** | Uncommon | Power | Each melee hit of yours gives the servant’s next attack +4 damage | Teamwork’s bonus to the servant’s next attack goes from +4 to +8 |
-| **Pointing** | Uncommon | Power | Each melee hit of yours makes the servant very fast for 2s (it rushes to its target) | — |
 | **Lifeline** | Uncommon | Skill | Fires by itself when your HP drops to 30% or less while the servant is out: the servant loses half its max HP and you heal 8 HP (1× every 20s) | — |
-| **Corpse Eater** | Uncommon | Power | Each kill by the servant gives you Absorption (4 HP shield, 8s) | — |
-| **Blood Covenant** | Uncommon | Pact | Servant attack damage +4, but your max HP -4 | — |
-| **Encouragement** | Uncommon | Power | Each enemy wave makes you and the servant faster for 5s | — |
-| **Pincer Attack** | Uncommon | Power | Melee hits on enemies near the servant (3 blocks) deal +3 damage | — |
+| **Bone Champion** | Rare | Power | Servant attack damage +4, max HP +20 | — |
+| **Twin Bone Swords** | Rare | Power | 1 of every 2 servant hits strike twice for the same damage | — |
+| **Undying Legion** | Rare | Skill | Fires by itself when 3+ enemies are within 8 blocks: for 8s the servant attacks 1.5× as fast with +6 attack damage (1× every 15s) | — |
 | **One Body, One Mind** | Rare | Trait | Max HP +6, servant max HP +12 | — |
 | **Vampiric Vow** | Rare | Power | The heal when you or the servant kill an enemy is multiplied by 2 | — |
-| **Revenge** | Rare | Power | Each time the servant falls, deal 8 damage to every enemy around you (6 blocks), and you get +3 attack damage for 6s | — |
 | **Resonance** | Rare | Power | Melee hits within 1s on an enemy the servant hit deal +6 damage | — |
-| **Bone King** | Rare | Skill | Fires by itself when 3+ enemies are within 8 blocks: for 8s you and the servant get +3 attack damage and take 20% less damage (1× every 20s) | — |
-| **Mark of Death** | Rare | Power | Your melee hits put a Mark of Ruin on the enemy (for 5s it takes +3 damage from everyone, the servant too) | — |
 
 </div>
 
-## Reaper (20)
+## Soulfire (15)
 
-You get stronger every time your servant falls. One card even has you fight alone, without a servant.
+Strengthen the Soulfire Wand in your offhand. Burn the servant’s HP to fire off one big spell after another.
 
 <div className="cards">
 
 | Name | Rarity | Type | Effect | Upgrade (+) |
 |---|---|---|---|---|
+| **Soul for Kindling** | Common | Power | The Soulfire Wand deals +8 damage when the servant has 60% HP or more | — |
+| **Soul-Rending Fire** | Common | Power | The Soulfire Wand puts a Mark of Ruin on enemies it hits (for 5s they take +3 damage from everyone, the servant too) | — |
+| **Soulfire Basics** | Common | Power | The Soulfire Wand deals +6 damage | — |
+| **Slow Burn** | Common | Power | The Soulfire Wand costs 22% of the servant’s max HP instead of 30% | — |
+| **Recall** | Common | Power | When the servant falls, it comes back after 4s instead of 8s | — |
+| **Rapid Soulfire** | Uncommon | Power | The Soulfire Wand’s cooldown goes from 3s to 2s | — |
+| **Chilling Soulfire** | Uncommon | Power | The Soulfire Wand slows enemies it hits a lot for 3s and lowers their attack damage | — |
+| **Spreading Soulfire** | Uncommon | Power | The Soulfire Wand’s burst grows from 3 blocks to 4.5 blocks | — |
+| **Soul Cloak** | Uncommon | Power | Each use of the Soulfire Wand gives you Absorption (4 HP shield, 6s) | — |
+| **Soul Overheat** | Uncommon | Pact | The Soulfire Wand is 50% stronger, but costs another 10% of the servant’s max HP (30% becomes 40%) | — |
+| **Soul Cycle** | Uncommon | Power | Each enemy killed by the Soulfire Wand heals the servant 15% of its max HP | — |
+| **Rotting Soulfire** | Uncommon | Power | The Soulfire Wand deeply poisons enemies it hits (5s, 4 damage per second) | — |
+| **Soulfire Chain** | Rare | Power | Each enemy killed by the Soulfire Wand bursts into soulfire again: half the damage to every enemy around it (4 blocks) | — |
+| **Triple Soulfire** | Rare | Power | The Soulfire Wand’s fire splits into 3 (the 2 at the sides deal half damage; the servant pays the same HP) | — |
+| **Burnt-Out Soul** | Rare | Power | A Soulfire shot that uses up the servant’s HP (and makes it fall) is 2.5× as strong instead of 1.5×, and its burst is 1 tier wider | — |
+
+</div>
+
+## Reaper (22)
+
+You get stronger every time your servant falls, and fight in melee. Use up its HP with the Soulfire Wand to make it fall when you want. One card even has you fight alone, without a servant.
+
+<div className="cards">
+
+| Name | Rarity | Type | Effect | Upgrade (+) |
+|---|---|---|---|---|
+| **Follow-Through** | Common | Trait | Attack speed +10% | — |
+| **Reaper’s Step** | Common | Trait | Movement speed +8% | — |
 | **Bone Armor** | Common | Trait | Armor +3 | — |
 | **Dead Man’s Skin** | Common | Trait | Max HP +4 | — |
 | **Bone Offering** | Common | Pact | Your attack damage +2. In exchange, your servant’s max HP -8 | Also, your attack damage +1 (+3 in total) |
 | **Strength of the Dead** | Common | Power | Each time your servant falls, you heal 4 HP and get faster for 5s | — |
-| **Taunting Bone** | Common | Power | Enemies around the servant (5 blocks) target the servant | The range at which the servant draws enemies goes from 5 to 8 blocks |
 | **Coffin** | Common | Power | For 10s after an enemy wave starts, you take 20% less damage | — |
 | **Bone Burst** | Common | Power | Each time your servant falls, all enemies around where it stood (4 blocks) take 6 damage | — |
 | **Sacrificial Pawn** | Uncommon | Power | When your servant falls, it comes back in 3s instead of 8s (2s together with Recall) | — |
@@ -98,12 +97,13 @@ You get stronger every time your servant falls. One card even has you fight alon
 | **Undead Tenacity** | Uncommon | Power | You take 20% less damage while your HP is at half or less | — |
 | **Bone Shroud** | Uncommon | Skill | Fires by itself when your HP drops to 70% or less: you get Absorption (8 HP shield, 10s) (1× every 20s) | When it fires, the servant is fully healed too |
 | **Carrion Armor** | Uncommon | Pact | Armor +5, but movement speed -10% | — |
-| **Frail Servant** | Uncommon | Pact | Your attack damage +3. In exchange, your servant’s max HP is halved | — |
+| **Frail Servant** | Uncommon | Pact | Attack damage +3, but the servant’s max HP is halved and the Soulfire Wand costs another 25% of it (the servant falls after 2 uses) | — |
+| **Revenge** | Rare | Power | Each time the servant falls, deal 8 damage to every enemy around you (6 blocks), and you get +3 attack damage for 6s | — |
 | **Substitute** | Rare | Power | When a hit would take you down and the servant is near (16 blocks), the servant falls instead and you heal 8 HP | — |
-| **Bone Wall** | Rare | Skill | Fires by itself when 3+ enemies are within 3 blocks: pushes them back and gives you and the servant Absorption (8 HP shield, 8s) (1× every 15s) | — |
 | **Soul Harvest** | Rare | Power | Each time your servant falls, your melee hits deal +2 damage for the rest of the room (stacks 5 times, up to +10) | — |
 | **Martyr** | Rare | Power | Each time the servant falls, you heal 8 HP and take 40% less damage for 5s | — |
-| **Lone Reaper** | Rare | Power | You summon no Bone Servant. In exchange, attack damage +4, max HP +10, movement speed +10% | — |
+| **Lone Reaper** | Rare | Power | You call no bone servant (the Soulfire Wand costs 3 of your own HP). In return: attack damage +4, max HP +10, movement speed +10% | — |
+| **Mark of Death** | Rare | Power | Your melee hits put a Mark of Ruin on the enemy (for 5s it takes +3 damage from everyone, the servant too) | — |
 
 </div>
 

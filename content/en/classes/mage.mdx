@@ -6,9 +6,9 @@ title: "Mage"
 
 # Mage
 
-## Mechanic: Mana
+## Mechanic: Balance of Sword and Magic
 
-Starts with a stone sword and a Fire Wand. Skill and wand cooldowns -20%. Spell power +20% each act (1.2× in act 2, 1.4× in act 3). Movement speed +20% in combat (-2% per 1 armor; heavier armor is slower)
+Starts with a stone sword and a Fire Wand. The side you are not using keeps getting stronger. Each wand use gives 3 Sword Power (1 for wands with a cooldown under 3s, 6 for 10s or more), and each sword hit gives 1 Magic Power (both up to 10; back to 0 when spent). Sword Power: your next sword hit deals +1 damage for every 1; at 4+ it slashes out to 4 blocks, at 7+ to 6, at 10 to 8, and at 10 lightning strikes too. Magic Power: your next damaging spell gets +8% for every 1; at 5+ it bursts 3 blocks around the enemy it hits, at 10 4.5 blocks. Skill and wand cooldowns -20%. Spells and slashes get +20% power each act. Movement speed +20% in combat (-2% per 1 armor; heavier armor is slower)
 
 **Weakness**: Max HP -2
 
@@ -16,15 +16,15 @@ The top two cards of each reward pick, and the 1st, 3rd and 5th cards in shops, 
 
 ## Elements (22)
 
-Collect fire, ice and lightning wands, and wear down whole crowds with burning, slowness and poison.
+Collect fire, ice and lightning wands, and wear down whole crowds with burning, slowness and poison. Your sword slashes carry the elements too.
 
 <div className="cards">
 
 | Name | Rarity | Type | Effect | Upgrade (+) |
 |---|---|---|---|---|
-| **Kindling** | Common | Power | Enemies hit by your spells burn for 3s | Each burning enemy you kill shortens all wand cooldowns by 1s |
-| **Frostbite** | Common | Power | Enemies hit by your spells are slowed for 2s | — |
-| **Static** | Common | Power | Thunder Wand and Chain Lightning Wand spells deal +4 damage | — |
+| **Kindling** | Common | Power | Enemies hit by wand spells or sword slashes (Sword Power 4+) burn for 3s | Each burning enemy you kill shortens all wand cooldowns by 1s |
+| **Frostbite** | Common | Power | Enemies hit by wand spells or sword slashes (Sword Power 4+) are slowed for 2s | — |
+| **Static** | Common | Power | Spells of the Lightning Wand and Chain Lightning Wand deal +4 damage. Sword slashes (Sword Power 4+) deal +4 damage too | — |
 | **Ash Rain** | Common | Power | Each burning enemy you kill gives +2 gold | — |
 | **Alchemy Flask** | Common | Power | Each room you clear makes 1 throwable ice flasks (enemies around where one breaks are slowed a lot for 6s; allies are not) | — |
 | **Fire Wand** | Uncommon | Spell | Shoots a fireball where you look. Deals 9 damage to the first enemy hit and sets it on fire (cooldown 3s) | Fireballs burst on hit, also dealing 3 damage to enemies around the target (2.5 blocks) and setting them on fire |
@@ -36,20 +36,20 @@ Collect fire, ice and lightning wands, and wear down whole crowds with burning, 
 | **Flame Pillar Wand** | Uncommon | Spell | Raises a pillar of fire where you look. For 4s, deals 3 damage every 0.5s to enemies around it (3 blocks) and burns them (cooldown 10s) | — |
 | **Meltdown** | Uncommon | Power | +8 damage to enemies that are both burning and slowed | — |
 | **Spreading Flames** | Uncommon | Power | Spells that hit a burning enemy spread the fire to enemies around it (3 blocks, 4s) | — |
-| **Frozen Flame** | Uncommon | Power | Your spells deal +5 damage to slowed enemies | — |
+| **Frozen Flame** | Uncommon | Power | Wand spells and sword slashes (Sword Power 4+) deal +5 damage to slowed enemies | — |
 | **Poison Master** | Uncommon | Power | Your poison deals more damage and lasts 2s longer | — |
-| **Shock** | Uncommon | Power | Thunder Wand and Chain Lightning Wand spells Mark the enemy (8s, takes +2 damage) and lower its attack damage for 3s | — |
-| **Heart of Flame** | Uncommon | Power | Your spells deal +5 damage to burning enemies. When an enemy wave starts, fire can’t hurt you for 2 min | — |
+| **Shock** | Uncommon | Power | Enemies hit by spells of the Lightning Wand or Chain Lightning Wand get a Mark (for 8s, melee hits on them deal +2 damage), and their attack damage is lowered for 3s | — |
+| **Heart of Flame** | Uncommon | Power | Wand spells and sword slashes (Sword Power 4+) deal +5 damage to burning enemies. When an enemy wave starts, fire cannot hurt you for 2 minutes | — |
 | **Ice Armor** | Uncommon | Power | Each time you take damage, the attacker is slowed for 3s | — |
-| **Elemental Harmony** | Rare | Power | Holding all 3 of the Fire, Ice and Thunder Wands gives your spells +40% damage | — |
-| **Cold Barrier** | Rare | Power | Each enemy wave, enemies around you (20 blocks) are slowed for 10s | — |
+| **Elemental Harmony** | Rare | Power | While you hold all 3 of the Fire, Ice and Lightning Wands, wand spells deal +40% damage and each wand use gives +2 Sword Power | — |
+| **Elemental Edge** | Rare | Power | Sword slashes (Sword Power 4+) carry the element of the last wand you used. Fire: burn and +8 damage. Ice: almost no movement for 3s. Lightning: bolts strike even below 10 Sword Power. Poison: poison (4s, 4 damage per second) | — |
 | **Miasma** | Rare | Power | Killing a poisoned enemy poisons every enemy around you (5 blocks) | — |
 
 </div>
 
 ## Spellblade (19)
 
-Hit with the sword to knock enemies back and give them a Spellbrand, then hit them with wand spells. The more you strike up close, the stronger your spells get.
+Alternate sword and magic, building Sword Power and Magic Power and letting them loose. A charged sword slashes far and wide and calls down lightning.
 
 <div className="cards">
 
@@ -61,25 +61,25 @@ Hit with the sword to knock enemies back and give them a Spellbrand, then hit th
 | **Blade Chant** | Common | Power | Each sword hit shortens all wand cooldowns by 1s | Each enemy you kill with a sword shortens all wand cooldowns by another 2s |
 | **Launching Blade** | Common | Power | Sword hits knock the enemy far away (about Knockback II) | — |
 | **Spellbrand** | Common | Power | Sword hits put a Spellbrand on the enemy (5s). Wand spells deal +40% damage to enemies with a Spellbrand | — |
-| **Strike and Cast** | Common | Power | Wand spells cast within 3s after a sword hit deal +30% damage | — |
+| **Strike and Cast** | Common | Power | Each sword hit gives 2 Magic Power instead of 1 | — |
 | **Life Drain Wand** | Uncommon | Spell | Shoots where you look; deals 6 damage to the first enemy hit. Heals you 2 HP over 5s (cooldown 5s) | — |
 | **Wand of Warding Light** | Uncommon | Spell | You and allies around you (8 blocks) get Absorption (8 HP shield, 10s) (cooldown 20s) | — |
 | **Blade Flash** | Uncommon | Power | Sword hits have a 20% chance to reset every wand with a cooldown under 10s (wands of 10s or more: 2s shorter) | — |
 | **Cut Down** | Uncommon | Power | Each enemy you kill with a sword resets every wand with a cooldown under 10s (wands of 10s or more: 3s shorter) | — |
 | **Spellbrand Burst** | Uncommon | Power | Sword hits put a Spellbrand on the enemy (5s). A wand spell that hits a Spellbranded enemy bursts the brand, dealing 8 damage to all enemies around it (3 blocks) | — |
-| **Meditation** | Uncommon | Power | Each enemy wave resets all your wand cooldowns | — |
-| **Mana-Clad Blade** | Uncommon | Power | Sword hits deal +3 damage to that enemy | — |
-| **Hit and Run** | Uncommon | Power | Each sword hit makes you much faster for 2s (back off and cast) | — |
-| **Thunder Blade** | Rare | Power | Sword hits have a 25% chance to call down lightning, dealing +8 damage to that enemy | — |
+| **Meditation** | Uncommon | Power | Each time an enemy wave starts, all wand cooldowns end and you gain 10 Sword Power and 10 Magic Power | — |
+| **Mana-Clad Blade** | Uncommon | Power | Each 1 Sword Power you spend adds 2 damage instead of 1 (for enemies the slash reaches too) | — |
+| **Hit and Run** | Uncommon | Power | Each sword hit makes you much faster and take 20% less damage for 2s (step back and shoot with a wand) | — |
+| **Thunder Blade** | Rare | Power | Even below 10 Sword Power, lightning strikes every enemy your sword slash (4+) reaches. The lightning deals 16 damage instead of 10 | — |
 | **Spellbrand Mastery** | Rare | Power | Sword hits put a Spellbrand on the enemy (5s). Wand spells deal +60% damage to enemies with a Spellbrand | — |
 | **Shock Blade** | Rare | Power | A sword hit knocks back every enemy around you (4 blocks) and puts a Spellbrand on them (5s; once every 2s, 1 time) | — |
-| **Blade and Spell Resonance** | Rare | Power | Each sword hit adds +15% damage to your next wand spell (stacks up to 90%; back to 0 when you cast) | — |
+| **Blade and Spell Resonance** | Rare | Power | When you spend Sword Power or Magic Power, half of it stays instead of going back to 0 | — |
 
 </div>
 
 ## Grand Magic (24)
 
-Big wands with long cooldowns that take out enemies over a wide area.
+Big wands with long cooldowns that take out enemies over a wide area. Save Magic Power to the limit for one huge spell.
 
 <div className="cards">
 
@@ -90,13 +90,13 @@ Big wands with long cooldowns that take out enemies over a wide area.
 | **Sorcerer’s Robe** | Common | Armor | Sorcerer’s robe (leather chestplate, Protection II). Spell damage +10% while worn | — |
 | **Mana Charge** | Common | Power | Each use of a wand with a cooldown under 10s shortens the cooldowns of wands with 10s+ cooldowns by 1.5s | After 5 uses of wands with cooldowns under 10s, your next wand with a 10s+ cooldown deals +50% damage |
 | **Mana Slash** | Common | Power | Each melee hit shortens the cooldowns of wands with 10s+ cooldowns by 0.5s | While all your wands with 10s+ cooldowns are ready, each melee hit deals +4 damage |
-| **Mana Amplify II** | Uncommon | Power | Spell damage +20% | — |
+| **Mana Compression** | Uncommon | Power | Each 1 Magic Power you spend adds +12% spell damage instead of +8% | — |
 | **Grand Chant** | Uncommon | Power | Spells with a cooldown of 10s or more deal +30% damage | — |
 | **Price of Mana** | Uncommon | Pact | Spell damage +40%, but max HP -4 | — |
 | **Mana Overload** | Uncommon | Power | Spell damage +40% while your HP is at half or less | — |
 | **Body of Mana** | Uncommon | Power | Each enemy wave gives you Absorption (8 HP shield, 30s) | — |
 | **Resonance** | Uncommon | Power | Spell damage +5% for each wand you hold (1 each) | — |
-| **Post-Cast Strike** | Uncommon | Power | For 5s after using a wand with a 10s+ cooldown, each melee hit deals +4 damage | — |
+| **Post-Cast Strike** | Uncommon | Power | Wands with a cooldown of 10s or more give 10 Sword Power per use instead of 6 (your next sword hit is a slash with lightning) | — |
 | **Mana Armor** | Uncommon | Power | Armor +4 while a wand with a 10s+ cooldown is cooling down | — |
 | **Meteor Wand** | Rare | Spell | A meteor falls where you look after 1s. Deals 20 damage to every enemy within 4 blocks of it (cooldown 15s) | Each enemy hit by the meteor shortens the Meteor Wand’s cooldown by 1s (1 each) |
 | **Inferno Wand** | Rare | Spell | Shoots flames where you look. Deals 12 damage to every enemy within 2.5 blocks of the impact and burns them (cooldown 7s) | — |
@@ -107,7 +107,7 @@ Big wands with long cooldowns that take out enemies over a wide area.
 | **Philosopher’s Stone** | Rare | Pact | Spell damage +60%, but skill and wand cooldowns +30% | — |
 | **Mark of Ruin** | Rare | Power | Enemies hit by your spells take +3 damage from everyone for 5s | — |
 | **Overcharge** | Rare | Power | Your spells deal +8 damage to enemies at 30% HP or less | — |
-| **Great Explosion** | Rare | Power | Killing an elite or boss deals 12 damage to every enemy within 5 blocks of it | — |
+| **Critical Mass** | Rare | Power | Magic Power goes up to 20 (normally 10; at 20, spell damage +160%). A spell cast with 20 bursts out to 6 blocks around the enemy it hits | — |
 | **Mana Vessel** | Rare | Power | Each kill shortens the cooldowns of wands with 10s+ cooldowns by 2s | — |
 
 </div>
